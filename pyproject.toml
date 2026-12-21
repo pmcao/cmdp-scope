@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmdp-scope"
+version = "0.1.0"
+description = "Exact Constrained MDP stochastic optimal control for commercial remote telescope discovery scheduling"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Phuong M. Cao", email = "pcao3@illinois.edu" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+keywords = ["optimal-control", "cmdp", "dynamic-programming", "astronomy", "telescope-scheduling", "minor-planets"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+cmdp-scope = "cmdp_scope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cmdp_scope*"]
